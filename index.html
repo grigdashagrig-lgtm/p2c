@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>P2C · Person to Coffee</title>
+<meta name="claude:search" content="Живой прототип платформы P2C для подмены бариста в кофейнях Москвы. Два телефона рядом: кофейня публикует смену и выбирает бариста в анкетах, бариста видит смены на вечер в реальном времени и откликается. Похоже на биржу смен и сервисы вроде Qwick и Instawork. Бежевый и небесно-голубой стиль.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#F4EBDD;--card:#FFFBF4;--sky:#8EC5E8;--skyl:#D3E8F6;--ink:#2A3646;--mut:#566474;--line:#E2D4BD;--acc:#24709E;--ok:#2F7D5B;--chip:#EFE4D0;--frame:#2A3646;--g1:#CFE6F6;--g2:#F7DFBE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E2630;--card:#2A3441;--sky:#3D7EA6;--skyl:#2F4A5E;--ink:#EEF1F4;--mut:#B6C0CC;--line:#41505F;--acc:#8EC5E8;--ok:#7FD0A8;--chip:#35414F;--frame:#0F151C;--g1:#27475C;--g2:#4A3E30}}
+:root[data-theme="dark"]{--bg:#1E2630;--card:#2A3441;--sky:#3D7EA6;--skyl:#2F4A5E;--ink:#EEF1F4;--mut:#B6C0CC;--line:#41505F;--acc:#8EC5E8;--ok:#7FD0A8;--chip:#35414F;--frame:#0F151C;--g1:#27475C;--g2:#4A3E30}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif;background:radial-gradient(900px 520px at 88% -8%,var(--g1),transparent 62%),radial-gradient(760px 520px at -8% 18%,var(--g2),transparent 58%),var(--bg);min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--sky),var(--acc));display:grid;place-items:center;box-shadow:0 8px 18px -6px var(--acc)}
+.logo svg{width:26px;height:26px}
+h1{font-size:26px;margin:0;letter-spacing:-.5px}h1 span{font-weight:400;color:var(--mut)}
+.tag0{color:var(--mut);font-size:13px;margin:0}
+.seg{display:none;background:var(--chip);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink);padding:8px 16px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--sky);color:#1B2733}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;min-width:130px;box-shadow:0 8px 20px -14px rgba(36,60,90,.5)}
+.st b{display:block;font-size:24px;line-height:1.1;color:var(--acc)}.st span{font-size:12px;color:var(--mut)}
+.live{margin-left:auto;align-self:center;font-size:13px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;animation:pl 1.6s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(47,125,91,.5)}100%{box-shadow:0 0 0 9px rgba(47,125,91,0)}}
+.stage{display:flex;gap:34px;justify-content:center;flex-wrap:wrap}
+.phone{width:380px;height:740px;background:var(--card);border:10px solid var(--frame);border-radius:44px;box-shadow:0 34px 60px -24px rgba(36,60,90,.55);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:112px;height:22px;background:var(--frame);border-radius:0 0 15px 15px;z-index:3}
+.ph-h{padding:32px 18px 12px;background:linear-gradient(135deg,var(--skyl),var(--card))}
+.who{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--acc);font-weight:700}.ttl{font-size:19px;font-weight:700}
+.scr{flex:1;overflow-y:auto;padding:12px 14px;background:var(--bg)}
+.bar{display:flex;border-top:1px solid var(--line);background:var(--card)}
+.bar button{flex:1;border:0;background:none;padding:8px 2px 10px;font:11px Arial;color:var(--mut);cursor:pointer}
+.bar button i{display:block;font-style:normal;font-size:18px}.bar button.on{color:var(--acc);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin-bottom:11px;box-shadow:0 10px 22px -18px rgba(36,60,90,.6);animation:up .35s both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.t{font-weight:700;font-size:15px}.m{color:var(--mut);font-size:12.5px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1B2733;flex:none}
+.a0{background:#8EC5E8}.a1{background:#F2C6A0}.a2{background:#BFE5D3}.a3{background:#E6CFF0}
+.who2{display:flex;gap:10px;align-items:center}
+.tag{display:inline-block;background:var(--skyl);border-radius:999px;padding:2px 9px;font-size:11.5px;margin:7px 5px 0 0}
+.ok{color:var(--ok);font-weight:700;font-size:12.5px}.pay{font-weight:700;color:var(--acc);font-size:17px;white-space:nowrap}
+.eta{display:inline-block;font-size:11.5px;font-weight:700;color:var(--acc);background:var(--skyl);border-radius:8px;padding:2px 8px;margin-bottom:6px}
+.ring{width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--chip) 0);display:grid;place-items:center;flex:none}
+.ring b{width:30px;height:30px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:10px}
+.btn{border:0;background:linear-gradient(135deg,var(--sky),var(--acc));color:#fff;padding:9px 16px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:scale(.97)}.btn.w{width:100%;margin-top:6px}
+.btn.g{background:var(--chip);color:var(--ink)}.btn[disabled]{opacity:.55;cursor:default}
+label{display:block;font-size:12px;color:var(--mut);margin:9px 0 3px}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:inherit}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--skyl);border-color:var(--acc);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:14px;max-width:90%;z-index:9;animation:up .3s both}
+.foot{color:var(--mut);font-size:12px;margin-top:26px;text-align:center}
+@media(max-width:899px){.seg{display:flex}.live{margin-left:0}.r-cafe #ph_bar,.r-bar #ph_cafe{display:none}.phone{width:100%;max-width:420px;height:calc(100vh - 230px);min-height:560px}}
+</style></head><body class="r-cafe"><div class="wrap">
+<div class="top"><div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/></svg></div><div><h1>P2C <span>· Person to Coffee</span></h1><p class="tag0">Проверенный бариста на смену — с гарантией выхода</p></div></div>
+<div class="seg"><button data-role="cafe">Я кофейня</button><button data-role="bar">Я бариста</button></div></div>
+<div class="stats"><div class="st"><b id="s1">0</b><span>открытых смен</span></div><div class="st"><b id="s2">0</b><span>бариста свободны вечером</span></div><div class="st"><b id="s3">0</b><span>смен закрыто</span></div><div class="live" id="live"></div></div>
+<div class="stage">
+<section class="phone" id="ph_cafe"><div class="notch"></div><header class="ph-h"><div class="who">Для кофеен</div><div class="ttl">Найти бариста на смену</div></header><div class="scr"></div><nav class="bar"></nav></section>
+<section class="phone" id="ph_bar"><div class="notch"></div><header class="ph-h"><div class="who">Для бариста</div><div class="ttl">Подработки рядом</div></header><div class="scr"></div><nav class="bar"></nav></section></div>
+<p class="foot">Прототип для учебного проекта: опубликуйте смену слева и откликнитесь справа. Анкеты и смены с пометкой «демо» условные. Проверка навыков, оплата и гарантия замены пока не подключены.</p></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const myId=ls('p2c_id')||('u'+Math.random().toString(36).slice(2,9));ls('p2c_id',myId);
+const SK=['Эспрессо','Фильтр-кофе','Латте-арт','Касса iiko','Касса r_keeper'];
+const seed={baristas:[
+{id:'d1',name:'Анна',exp:3,rating:'4,9',skills:['Эспрессо','Латте-арт','Касса iiko'],free:true,demo:1},
+{id:'d2',name:'Максим',exp:5,rating:'4,8',skills:['Эспрессо','Фильтр-кофе','Касса r_keeper'],free:false,demo:1},
+{id:'d3',name:'Ольга',exp:2,rating:'4,7',skills:['Эспрессо','Касса iiko'],free:true,demo:1},
+{id:'d4',name:'Илья',exp:4,rating:'4,6',skills:['Фильтр-кофе','Латте-арт'],free:true,demo:1}],
+shifts:[
+{id:'s1',cafe:'Кофейня, Чистые пруды',day:'Сегодня',from:'17:00',to:'23:00',pay:2400,machine:'Двухгруппная',pos:'iiko',status:'open',demo:1},
+{id:'s2',cafe:'Кофейня, Патриаршие',day:'Сегодня',from:'18:00',to:'22:00',pay:1900,machine:'Суперавтомат',pos:'r_keeper',status:'open',demo:1},
+{id:'s3',cafe:'Кофейня, Китай-город',day:'Завтра',from:'08:00',to:'16:00',pay:2800,machine:'Двухгруппная',pos:'iiko',status:'open',demo:1}],responses:[]};
+const vac=[['Бариста, постоянная работа','Тверская','от 70 000 ₽/мес'],['Старший бариста','Покровка','от 95 000 ₽/мес'],['Бариста-кассир','Арбат','от 65 000 ₽/мес']];
+const ext={baristas:[],shifts:[],responses:[]},loc={baristas:[],shifts:[],responses:[]};
+const apps={cafe:{tab:'cards',F:{free:0,iiko:0},d:{},invite:''},bar:{tab:'feed'}};
+const TABS={cafe:[['cards','👥','Анкеты'],['new','➕','Смена'],['mine','📋','Отклики']],bar:[['feed','⚡','Смены'],['jobs','💼','Вакансии'],['me','🪪','Анкета']]};
+let me=ls('p2c_me')||{name:'',exp:2,skills:['Эспрессо'],free:false},dbx=null;
+const all=c=>{const m=new Map();[...seed[c],...ext[c],...loc[c]].forEach(x=>m.set(x.id,x));return[...m.values()]};
+const hue=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%4;return h};
+const av=n=>`<span class="av a${hue(n)}">${esc((n||'Б').trim().slice(0,1).toUpperCase())}</span>`;
+const rt=r=>parseFloat(String(r||0).replace(',','.'))||0;
+function eta(s){if(s.day!=='Сегодня')return 'Завтра в '+s.from;const[h,m]=s.from.split(':').map(Number),n=new Date(),x=h*60+m-(n.getHours()*60+n.getMinutes());if(x<=0)return 'Идёт сейчас';return('Начало через '+(x>=60?Math.floor(x/60)+' ч ':'')+(x%60?x%60+' мин':'')).trim()}
+function match(s){const k=me.skills||[];let p=40;if(k.includes('Касса '+s.pos))p+=30;if(k.includes('Эспрессо'))p+=20;if(s.machine==='Двухгруппная'&&k.includes('Латте-арт'))p+=10;return Math.min(100,p)}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
+async function put(c,o){if(dbx){try{await dbx.collection(c).doc(o.id).set(o);return}catch(e){}}loc[c]=loc[c].filter(x=>x.id!==o.id).concat(o);toast('Сохранено только у вас: нет доступа к общей базе')}
+const V={
+cards(){const a=apps.cafe;let l=all('baristas');if(a.F.free)l=l.filter(b=>b.free);if(a.F.iiko)l=l.filter(b=>(b.skills||[]).includes('Касса iiko'));l.sort((x,y)=>rt(y.rating)-rt(x.rating));
+return `<div class="chips"><button class="chip ${a.F.free?'on':''}" data-f="free">Свободны вечером</button><button class="chip ${a.F.iiko?'on':''}" data-f="iiko">Знают iiko</button></div>`+(l.map(b=>`<div class="card"><div class="row"><div class="who2">${av(b.name)}<div><div class="t">${esc(b.name||'Бариста')}${b.demo?' <span class="m">демо</span>':''}</div><div class="m">★ ${esc(b.rating||'новый')} · ${esc(b.exp)} г. опыта</div></div></div>${b.free?'<span class="ok">● свободен</span>':'<span class="m">занят</span>'}</div>${b.demo?'<span class="tag">✓ проверен</span>':''}${(b.skills||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}<button class="btn w" data-invite="${esc(b.name||'Бариста')}">Предложить смену</button></div>`).join('')||'<p class="m">Никого не нашли. Уберите фильтры.</p>')},
+new(){const a=apps.cafe,d=a.d,g=(k,v)=>esc(d[k]??v),sel=(k,v,o)=>`<select data-in="${k}">${o.map(x=>`<option ${(d[k]??v)===x?'selected':''}>${x}</option>`).join('')}</select>`;
+return `<div class="card"><div class="t">Новая смена</div>${a.invite?`<p class="m">Для: ${esc(a.invite)} · <a href="#" data-clr="1">сбросить</a></p>`:''}
+<label>Кофейня</label><input data-in="cafe" value="${g('cafe','Кофейня «Утро»')}"><div class="g2"><div><label>Район</label>${sel('dist','Чистые пруды',['Чистые пруды','Патриаршие','Китай-город','Арбат','Покровка'])}</div><div><label>День</label>${sel('day','Сегодня',['Сегодня','Завтра'])}</div>
+<div><label>С</label><input type="time" data-in="from" value="${g('from','17:00')}"></div><div><label>До</label><input type="time" data-in="to" value="${g('to','23:00')}"></div>
+<div><label>Оплата, ₽</label><input type="number" min="500" step="100" data-in="pay" value="${g('pay',2400)}"></div><div><label>Касса</label>${sel('pos','iiko',['iiko','r_keeper'])}</div></div>
+<label>Кофемашина</label>${sel('machine','Двухгруппная',['Двухгруппная','Суперавтомат'])}<button class="btn w" data-act="pub" style="margin-top:14px">Опубликовать смену</button></div>`},
+mine(){const my=all('shifts').filter(s=>s.owner===myId).sort((a,b)=>b.ts-a.ts);if(!my.length)return '<p class="m">Вы ещё не публиковали смен. Откройте вкладку «Смена».</p>';
+return my.map(s=>{const rs=all('responses').filter(r=>r.shiftId===s.id);return `<div class="card"><div class="row"><div><span class="eta">${esc(eta(s))}</span><div class="t">${esc(s.from)}–${esc(s.to)} · ${esc(s.cafe)}</div><div class="m">${esc(s.machine)} · касса ${esc(s.pos)}${s.invite?' · для: '+esc(s.invite):''}</div></div><div class="pay">${esc(s.pay)} ₽</div></div>
+${s.status==='filled'?'<div class="ok" style="margin-top:6px">✓ Бариста подтверждён</div>':rs.length?'':'<div class="m" style="margin-top:6px">Пока нет откликов…</div>'}
+${rs.map(r=>`<div class="row" style="margin-top:9px;border-top:1px solid var(--line);padding-top:9px"><div class="who2">${av(r.name)}<div><div class="t">${esc(r.name)}</div><div class="m">${esc(r.exp)} г. опыта · ${r.status==='confirmed'?'<span class="ok">подтверждён</span>':'откликнулся'}</div></div></div>${s.status!=='filled'?`<button class="btn" data-conf="${esc(r.id)}">Выбрать</button>`:''}</div>`).join('')}</div>`}).join('')},
+feed(){const l=all('shifts').filter(s=>s.status!=='filled').sort((a,b)=>(a.day==='Сегодня'?0:1)-(b.day==='Сегодня'?0:1)||a.from.localeCompare(b.from));
+return l.map(s=>{const r=all('responses').find(x=>x.shiftId===s.id&&x.baristaId===myId),p=match(s);return `<div class="card"><div class="row"><div><span class="eta">${esc(eta(s))}</span><div class="t">${esc(s.from)}–${esc(s.to)}</div><div class="m">${esc(s.cafe)}${s.demo?' · демо':''}</div></div><div class="who2"><span class="ring" style="--p:${p}"><b>${p}%</b></span><div class="pay">${esc(s.pay)} ₽</div></div></div>
+<span class="tag">${esc(s.machine)}</span><span class="tag">касса ${esc(s.pos)}</span>${(me.skills||[]).includes('Касса '+s.pos)?'<span class="tag">✓ вы знаете кассу</span>':''}
+${r?`<div class="ok" style="margin-top:10px">${r.status==='confirmed'?'✓ Вас выбрали!':'Отклик отправлен…'}</div>`:`<button class="btn w" data-resp="${esc(s.id)}">Откликнуться</button>`}</div>`}).join('')||'<p class="m">Сейчас открытых смен нет.</p>'},
+jobs(){return vac.map(v=>`<div class="card"><div class="row"><div><div class="t">${v[0]}</div><div class="m">${v[1]} · постоянная работа · демо</div></div><div class="pay">${v[2]}</div></div><button class="btn g w" disabled>Скоро</button></div>`).join('')},
+me(){return `<div class="card"><div class="who2">${av(me.name||'Б')}<div class="t">Моя анкета</div></div><label>Имя</label><input data-in="name" value="${esc(me.name)}" placeholder="Как вас зовут"><label>Опыт, лет</label><input type="number" min="0" max="40" data-in="exp" value="${esc(me.exp)}"><label>Навыки</label>
+<div class="chips">${SK.map(s=>`<button class="chip ${(me.skills||[]).includes(s)?'on':''}" data-sk="${s}">${s}</button>`).join('')}</div>
+<button class="chip ${me.free?'on':''}" data-free="1">${me.free?'✓ ':''}Свободен сегодня вечером</button><p class="m">Когда включено, кофейни видят вас в анкетах.</p><button class="btn w" data-act="save">Сохранить анкету</button></div>`}};
+function draw(k,force,reset){const p=$('#ph_'+k),a=apps[k],f=document.activeElement;if(!force&&p.contains(f)&&/INPUT|SELECT/.test(f.tagName))return;
+const sc=$('.scr',p),y=sc.scrollTop;sc.innerHTML=V[a.tab]();sc.scrollTop=reset?0:y;
+$('.bar',p).innerHTML=TABS[k].map(t=>`<button data-tab="${t[0]}" class="${t[0]===a.tab?'on':''}"><i>${t[1]}</i>${t[2]}</button>`).join('')}
+function stats(){$('#s1').textContent=all('shifts').filter(s=>s.status!=='filled').length;$('#s2').textContent=all('baristas').filter(b=>b.free).length;$('#s3').textContent=all('shifts').filter(s=>s.status==='filled').length;
+$('#live').innerHTML=dbx?'<span class="dot"></span>общие данные в реальном времени':'локальный демо-режим'}
+function drawAll(f){draw('cafe',f);draw('bar',f);stats()}
+const grab=()=>{};
+document.addEventListener('input',e=>{const t=e.target,i=t.dataset&&t.dataset.in;if(!i)return;if(t.closest('#ph_cafe'))apps.cafe.d[i]=t.value;else me[i]=t.value});
+document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset,ph=t.closest('.phone'),k=ph&&ph.id.slice(3);
+if(d.role){document.body.className='r-'+d.role;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.role===d.role));return}
+if(d.tab){apps[k].tab=d.tab;return draw(k,1,1)}
+if(d.f){apps.cafe.F[d.f]=!apps.cafe.F[d.f];return draw('cafe',1)}
+if(d.invite){apps.cafe.invite=d.invite;apps.cafe.tab='new';return draw('cafe',1,1)}
+if(d.clr){e.preventDefault();apps.cafe.invite='';return draw('cafe',1)}
+if(d.sk){me.skills=(me.skills||[]).includes(d.sk)?me.skills.filter(x=>x!==d.sk):[...(me.skills||[]),d.sk];return drawAll(1)}
+if(d.free){me.free=!me.free;return drawAll(1)}
+if(d.act==='save'){ls('p2c_me',me);await put('baristas',{id:myId,name:me.name||'Бариста',exp:+me.exp||0,rating:'',skills:me.skills,free:!!me.free});toast('Анкета сохранена');return drawAll(1)}
+if(d.act==='pub'){const a=apps.cafe,x={cafe:'Кофейня «Утро»',dist:'Чистые пруды',day:'Сегодня',from:'17:00',to:'23:00',pay:2400,pos:'iiko',machine:'Двухгруппная',...a.d};
+await put('shifts',{id:'sh'+Date.now().toString(36),owner:myId,cafe:(x.cafe||'Кофейня')+', '+x.dist,day:x.day,from:x.from,to:x.to,pay:+x.pay||0,machine:x.machine,pos:x.pos,invite:a.invite,status:'open',ts:Date.now()});
+a.d={};a.invite='';a.tab='mine';toast('Смена опубликована: бариста видят её сразу');return drawAll(1)}
+if(d.resp){await put('responses',{id:d.resp+'_'+myId,shiftId:d.resp,baristaId:myId,name:me.name||'Бариста',exp:+me.exp||0,status:'sent'});toast('Отклик отправлен');return drawAll(1)}
+if(d.conf){const r=all('responses').find(x=>x.id===d.conf),s=all('shifts').find(x=>x.id===r.shiftId);await put('responses',{...r,status:'confirmed'});await put('shifts',{...s,status:'filled'});toast('Бариста выбран');return drawAll(1)}});
+(async()=>{document.querySelector('.seg button[data-role="cafe"]').classList.add('on');drawAll(1);setInterval(()=>drawAll(),30000);
+try{const c=await claude.use('db');if(!c)return;dbx=c;['baristas','shifts','responses'].forEach(n=>c.collection(n).onSnapshot(q=>{ext[n]=q.docs.map(d=>({...d.data(),id:d.id}));drawAll()}));drawAll()}catch(e){}})();
+</script></body></html>
